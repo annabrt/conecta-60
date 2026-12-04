@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Conecta 60+ | Tecnologia mais simples, autonomia para todos</title>
+<style>
+:root{--az:#245B8F;--azc:#EAF3FA;--vd:#3C927D;--vdc:#E8F5EF;--bg:#F8FAFC;--tx:#263746;--tx2:#5D6B78;--dest:#F3C969;--card:#fff;--bd:#cfdbe6;--perigo:#9a2b2b;--perigoc:#fbeaea;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--az:#8ec2ee;--azc:#1c2e40;--vd:#6fd0b8;--vdc:#183228;--bg:#111a22;--tx:#e8eef3;--tx2:#b4c0cb;--card:#18232d;--bd:#33465a;--perigo:#ff9a9a;--perigoc:#3a1d1d}}
+:root[data-theme="dark"]{--az:#8ec2ee;--azc:#1c2e40;--vd:#6fd0b8;--vdc:#183228;--bg:#111a22;--tx:#e8eef3;--tx2:#b4c0cb;--card:#18232d;--bd:#33465a;--perigo:#ff9a9a;--perigoc:#3a1d1d}
+html{font-size:112.5%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Atkinson Hyperlegible",Nunito,Inter,system-ui,sans-serif;line-height:1.7}
+.contraste{--az:#003a70;--azc:#fff;--vd:#005a46;--vdc:#fff;--bg:#fff;--tx:#000;--tx2:#000;--card:#fff;--bd:#000;--perigo:#8a0000;--perigoc:#fff;--dest:#ffd400}
+.contraste[data-theme="dark"],.contraste.escuro{--az:#ffe600;--azc:#000;--vd:#5CFFD0;--vdc:#000;--bg:#000;--tx:#fff;--tx2:#fff;--card:#000;--bd:#fff;--perigo:#ff8a8a;--perigoc:#000}
+.sem-anim *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+*{box-sizing:border-box}
+a{color:var(--az)}
+:focus-visible{outline:4px solid var(--dest);outline-offset:3px;box-shadow:0 0 0 2px var(--tx)}
+.pular{position:absolute;left:-999px;top:0;background:var(--az);color:var(--bg);padding:.8rem 1rem;z-index:50}
+.pular:focus{left:0}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.1rem}
+header{background:var(--card);border-bottom:2px solid var(--bd);position:sticky;top:0;z-index:20}
+.topo{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1rem;padding:.7rem 0}
+.logo{font-weight:800;font-size:1.5rem;color:var(--az);text-decoration:none;display:flex;gap:.5rem;align-items:center}
+.logo span{background:var(--az);color:var(--bg);border-radius:.6rem;padding:0 .5rem}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+nav a{display:block;padding:.6rem .9rem;border-radius:.7rem;text-decoration:none;font-weight:700;color:var(--tx);min-height:2.75rem}
+nav a[aria-current="page"]{background:var(--az);color:var(--bg)}
+nav a:hover{background:var(--azc)}
+.btn{display:inline-block;font:inherit;font-weight:700;min-height:3rem;padding:.7rem 1.4rem;border-radius:.9rem;border:3px solid var(--az);background:var(--az);color:var(--bg);cursor:pointer;text-decoration:none}
+.btn.sec{background:transparent;color:var(--az)}
+.btn.vd{background:var(--vd);border-color:var(--vd);color:#fff}
+.btn:hover{filter:brightness(1.1)}
+#btnAcess{margin-left:auto}
+#painel{background:var(--azc);border-bottom:2px solid var(--bd);padding:1rem 0}
+#painel[hidden]{display:none}
+#painel .wrap{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+section.v{display:none;padding:2rem 0 3rem}
+section.v.ativa{display:block}
+h1{font-size:2.2rem;line-height:1.25;margin:.2rem 0 1rem}
+h2{font-size:1.65rem;margin:2rem 0 .8rem;line-height:1.3}
+h3{font-size:1.25rem;margin:.2rem 0 .4rem}
+.hero{display:grid;gap:1.5rem;align-items:center;background:var(--azc);border-radius:1.4rem;padding:1.6rem}
+.grade{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr))}
+.card{background:var(--card);border:2px solid var(--bd);border-radius:1.1rem;padding:1.2rem}
+a.card{display:block;text-decoration:none;color:var(--tx)}
+a.card:hover{border-color:var(--az)}
+.card .ic{font-size:2rem}
+.verde{background:var(--vdc)}
+.dest{background:var(--card);border-left:8px solid var(--dest)}
+.tag{display:inline-block;background:var(--azc);border:1px solid var(--bd);border-radius:2rem;padding:.1rem .8rem;font-size:.9rem;margin:.1rem .3rem .3rem 0}
+details{background:var(--card);border:2px solid var(--bd);border-radius:1rem;margin:.7rem 0;padding:.4rem 1rem}
+summary{cursor:pointer;font-weight:700;padding:.6rem 0;min-height:2.75rem}
+ol li{margin:.5rem 0}
+.golpe{border:3px solid var(--perigo);background:var(--perigoc);border-radius:1rem;padding:1rem;margin:.8rem 0}
+.msg{background:var(--card);border-radius:.8rem;padding:.8rem;border:1px dashed var(--tx2);font-style:italic}
+.alerta{font-weight:700;color:var(--perigo)}
+.regras{list-style:none;padding:0;display:grid;gap:.6rem}
+.regras li{background:var(--vdc);border:2px solid var(--vd);border-radius:.9rem;padding:.8rem 1rem;margin:0}
+label,legend{font-weight:700}
+fieldset{border:2px solid var(--bd);border-radius:1rem;margin:1rem 0;padding:.8rem 1rem}
+input[type=text],select,textarea{width:100%;font:inherit;padding:.7rem;border:2px solid var(--tx2);border-radius:.7rem;background:var(--card);color:var(--tx)}
+.op{display:flex;gap:.6rem;align-items:center;min-height:2.75rem}
+.op input{width:1.5rem;height:1.5rem}
+.erro{color:var(--perigo);font-weight:700;margin:.3rem 0}
+.erro:empty{display:none}
+.ok{background:var(--vdc);border:3px solid var(--vd);border-radius:1rem;padding:1rem}
+footer{background:var(--azc);border-top:2px solid var(--bd);padding:1.5rem 0;font-size:.95rem}
+footer ul{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:.3rem 1.2rem}
+@media(min-width:48rem){.hero{grid-template-columns:1.4fr 1fr;padding:2.4rem}h1{font-size:2.8rem}}
+@media print{header,#painel,footer{display:none}}
+</style>
+</head>
+<body>
+<a class="pular" href="#conteudo" onclick="document.getElementById('conteudo').focus();return false">Pular para o conteúdo</a>
+<header>
+ <div class="wrap topo">
+  <a class="logo" href="#inicio" aria-label="Conecta 60 mais, ir para o início"><span>60+</span> Conecta 60+</a>
+  <nav aria-label="Menu principal"><ul id="menu">
+   <li><a href="#inicio" data-v="inicio">Início</a></li>
+   <li><a href="#aprenda" data-v="aprenda">Aprenda</a></li>
+   <li><a href="#seguranca" data-v="seguranca">Segurança Digital</a></li>
+   <li><a href="#servicos" data-v="servicos">Serviços Digitais</a></li>
+   <li><a href="#sobre" data-v="sobre">Sobre</a></li>
+   <li><a href="#feedback" data-v="feedback">Fale Conosco</a></li>
+  </ul></nav>
+  <button class="btn sec" id="btnAcess" aria-expanded="false" aria-controls="painel">♿ Acessibilidade</button>
+ </div>
+ <div id="painel" hidden role="region" aria-label="Opções de acessibilidade">
+  <div class="wrap">
+   <button class="btn" id="aMais">Aumentar letras (A+)</button>
+   <button class="btn" id="aMenos">Diminuir letras (A−)</button>
+   <button class="btn" id="aContr" aria-pressed="false">Contraste elevado: desligado</button>
+   <button class="btn" id="aAnim" aria-pressed="false">Reduzir animações: desligado</button>
+   <button class="btn sec" id="aReset">Restaurar original</button>
+   <span id="aStatus" role="status" class="tag"></span>
+  </div>
+ </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+<div class="wrap">
+
+<section class="v" id="v-inicio" aria-labelledby="t-inicio">
+ <div class="hero">
+  <div>
+   <h1 id="t-inicio">A tecnologia pode ser mais simples do que você imagina!</h1>
+   <p>O Conecta 60+ é um projeto educativo que ensina, passo a passo e com calma, a usar o celular, os aplicativos e a internet com mais autonomia, confiança e segurança.</p>
+   <p><a class="btn" href="#aprenda">Quero aprender</a> <a class="btn sec" href="#seguranca">Aprenda a navegar com segurança</a></p>
+  </div>
+  <svg viewBox="0 0 240 220" role="img" aria-label="Ilustração: pessoa idosa sorrindo e segurando um celular com um coração na tela"><circle cx="120" cy="110" r="100" fill="var(--vdc)"/><circle cx="105" cy="70" r="30" fill="#e8b98f"/><path d="M72 62c4-30 56-34 66-4-14-10-44-14-66 4z" fill="#cfd6dc"/><path d="M60 170c4-40 24-62 46-62s42 22 46 62z" fill="var(--az)"/><rect x="128" y="104" width="46" height="78" rx="9" fill="#263746"/><rect x="133" y="112" width="36" height="62" rx="4" fill="#fff"/><path d="M151 150c-12-8-12-18-5-20 4-1 5 2 5 2s1-3 5-2c7 2 7 12-5 20z" fill="#d9534f"/><path d="M96 78q9 8 18 0" stroke="#263746" stroke-width="3" fill="none"/></svg>
+ </div>
+
+ <h2>O que você quer aprender hoje?</h2>
+ <div class="grade">
+  <a class="card" href="#aprenda" data-cat="Conhecendo o celular"><div class="ic" aria-hidden="true">📱</div><h3>Aprender a usar o celular</h3><p>Letras maiores, Wi-Fi, volume, câmera e contatos.</p></a>
+  <a class="card" href="#aprenda" data-cat="Comunicação"><div class="ic" aria-hidden="true">💬</div><h3>Conversar com familiares</h3><p>Mensagens, fotos e chamadas de vídeo.</p></a>
+  <a class="card" href="#aprenda" data-cat="Aplicativos"><div class="ic" aria-hidden="true">🧩</div><h3>Utilizar aplicativos</h3><p>Instalar, atualizar e reconhecer os oficiais.</p></a>
+  <a class="card" href="#seguranca"><div class="ic" aria-hidden="true">🛡️</div><h3>Navegar com segurança</h3><p>Hábitos simples para se proteger na internet.</p></a>
+  <a class="card" href="#seguranca"><div class="ic" aria-hidden="true">⚠️</div><h3>Reconhecer golpes virtuais</h3><p>Veja exemplos e sinais de alerta.</p></a>
+ </div>
+
+ <h2>Aprenda passo a passo</h2>
+ <ol>
+  <li>Escolha um assunto na página <a href="#aprenda">Aprenda</a>.</li>
+  <li>Toque no título do tutorial para abrir as instruções.</li>
+  <li>Siga uma etapa de cada vez, no seu ritmo. Pode repetir quantas vezes quiser.</li>
+  <li>Se preferir, peça a um familiar ou amigo para acompanhar você.</li>
+ </ol>
+
+ <div class="card dest"><h2 style="margin-top:0">Segurança digital em primeiro lugar</h2>
+  <p>Golpes virtuais costumam criar pressa e medo. Antes de clicar, pagar ou responder, pare e confirme por um canal oficial. Nenhum site ou dica elimina todo o risco, mas bons hábitos ajudam muito.</p>
+  <a class="btn vd" href="#seguranca">Ver orientações de segurança</a></div>
+
+ <h2>Por que a inclusão digital importa</h2>
+ <div class="grade">
+  <div class="card verde"><h3>Autonomia</h3><p>Resolver tarefas do dia a dia sem depender de outras pessoas.</p></div>
+  <div class="card verde"><h3>Convivência</h3><p>Ficar perto de quem mora longe, com mensagens e vídeo.</p></div>
+  <div class="card verde"><h3>Acesso a serviços</h3><p>Consultar informações e serviços públicos pela internet.</p></div>
+  <div class="card verde"><h3>Confiança</h3><p>Aprender no próprio ritmo, em qualquer idade.</p></div>
+ </div>
+</section>
+
+<section class="v" id="v-aprenda" aria-labelledby="t-aprenda">
+ <h1 id="t-aprenda">Aprenda a usar</h1>
+ <p>Tutoriais para quem nunca fez aquela tarefa. Os nomes dos menus podem mudar um pouco conforme a marca e o modelo do seu aparelho.</p>
+ <p id="filtros" role="group" aria-label="Filtrar por assunto"></p>
+ <div id="listaAprenda"></div>
+</section>
+
+<section class="v" id="v-seguranca" aria-labelledby="t-seguranca">
+ <h1 id="t-seguranca">Segurança digital</h1>
+ <p>Os golpistas tentam fazer você agir com pressa. O melhor remédio é parar, respirar e confirmar. Estes conteúdos ajudam, mas não garantem proteção total.</p>
+ <h2>Quadro de orientações</h2>
+ <ul class="regras">
+  <li><strong>Nunca</strong> compartilhe suas senhas.</li>
+  <li><strong>Não informe</strong> códigos recebidos por SMS ou aplicativos.</li>
+  <li><strong>Desconfie</strong> de pedidos urgentes de dinheiro.</li>
+  <li><strong>Não clique</strong> em links desconhecidos.</li>
+  <li><strong>Confirme</strong> pedidos diretamente com a pessoa ou a instituição, por canais oficiais.</li>
+ </ul>
+ <h2>Assuntos importantes</h2>
+ <p><span class="tag">Golpes pelo WhatsApp</span><span class="tag">Falsas mensagens de bancos</span><span class="tag">Links suspeitos</span><span class="tag">Falsas promoções</span><span class="tag">Golpes envolvendo familiares</span><span class="tag">Falsos atendentes</span><span class="tag">Senhas e códigos</span><span class="tag">Informações pessoais</span></p>
+ <h2>Aprenda a identificar um golpe</h2>
+ <p>Mensagens fictícias, criadas só para ensinar. Abra cada exemplo para ver os sinais de alerta.</p>
+ <div id="exemplos"></div>
+ <h2>Caí em um golpe. E agora?</h2>
+ <button class="btn" id="btnGolpe" aria-expanded="false" aria-controls="passosGolpe">O que fazer se eu cair em um golpe?</button>
+ <div id="passosGolpe" class="card" hidden style="margin-top:1rem">
+  <p><strong>Não se culpe: qualquer pessoa pode ser enganada.</strong> Faça com calma:</p>
+  <ol>
+   <li>Interrompa o contato com o possível golpista.</li>
+   <li>Não faça novos pagamentos nem transferências.</li>
+   <li>Se houve dinheiro ou cartão envolvido, ligue para o seu banco pelo telefone oficial (o do cartão ou do aplicativo oficial).</li>
+   <li>Proteja suas contas e troque as senhas que podem ter sido comprometidas.</li>
+   <li>Guarde mensagens, prints e comprovantes.</li>
+   <li>Procure os canais oficiais adequados para registrar a ocorrência, como a delegacia ou a delegacia eletrônica do seu estado.</li>
+  </ol>
+  <p>Conte para alguém de confiança. Pedir ajuda ajuda a agir mais rápido.</p>
+ </div>
+</section>
+
+<section class="v" id="v-servicos" aria-labelledby="t-servicos">
+ <h1 id="t-servicos">Serviços digitais</h1>
+ <p>Orientações para o dia a dia. Nenhum tutorial aqui pede suas senhas ou dados pessoais. Nunca digite essas informações neste site.</p>
+ <div id="listaServicos"></div>
+</section>
+
+<section class="v" id="v-sobre" aria-labelledby="t-sobre">
+ <h1 id="t-sobre">Sobre o projeto</h1>
+ <p>O <strong>Conecta 60+</strong> é uma iniciativa <strong>educativa e acadêmica</strong>, desenvolvida como projeto de extensão universitária. Seu slogan é: <em>Tecnologia mais simples, autonomia para todos.</em></p>
+ <h2>Por que foi criado</h2>
+ <p>Muitas pessoas idosas enfrentam dificuldades com celulares, aplicativos e serviços online, e ficam expostas a golpes virtuais. O projeto reúne conteúdos simples e acolhedores para diminuir essas barreiras.</p>
+ <h2>Quem queremos beneficiar</h2>
+ <p>Pessoas com 60 anos ou mais, principalmente quem está começando, além de familiares e cuidadores que ajudam no aprendizado.</p>
+ <h2>Inclusão digital e ODS</h2>
+ <div class="grade">
+  <div class="card"><h3>ODS 4: Educação de Qualidade</h3><p>Aprender é possível em qualquer idade, com conteúdo claro e gratuito.</p></div>
+  <div class="card"><h3>ODS 9: Indústria, Inovação e Infraestrutura</h3><p>Ampliar o acesso e o uso da tecnologia por mais pessoas.</p></div>
+ </div>
+</section>
+
+<section class="v" id="v-feedback" aria-labelledby="t-feedback">
+ <h1 id="t-feedback">Fale conosco</h1>
+ <p>Conte o que achou do site. <strong>Atenção:</strong> o envio é demonstrativo. Nenhuma resposta é guardada ou enviada. Não escreva dados pessoais sensíveis.</p>
+ <form id="form" novalidate>
+  <p><label for="nome">Seu nome (opcional)</label><input type="text" id="nome" autocomplete="given-name"></p>
+  <p><label for="faixa">Faixa etária</label><select id="faixa" aria-describedby="e-faixa"><option value="">Escolha uma opção</option><option>Menos de 60 anos</option><option>60 a 69 anos</option><option>70 a 79 anos</option><option>80 anos ou mais</option></select><span class="erro" id="e-faixa"></span></p>
+  <fieldset id="f-achou"><legend>Você conseguiu encontrar o que procurava?</legend><label class="op"><input type="radio" name="achou" value="sim"> Sim</label><label class="op"><input type="radio" name="achou" value="parte"> Em parte</label><label class="op"><input type="radio" name="achou" value="nao"> Não</label><span class="erro" id="e-achou"></span></fieldset>
+  <fieldset id="f-facil"><legend>O conteúdo foi fácil de entender?</legend><label class="op"><input type="radio" name="facil" value="sim"> Sim</label><label class="op"><input type="radio" name="facil" value="parte"> Em parte</label><label class="op"><input type="radio" name="facil" value="nao"> Não</label><span class="erro" id="e-facil"></span></fieldset>
+  <p><label for="interesse">Qual conteúdo achou mais interessante?</label><select id="interesse" aria-describedby="e-interesse"><option value="">Escolha uma opção</option><option>Aprenda a usar</option><option>Segurança digital</option><option>Serviços digitais</option><option>Sobre o projeto</option></select><span class="erro" id="e-interesse"></span></p>
+  <p><label for="melhorar">O que podemos melhorar? (opcional)</label><textarea id="melhorar" rows="4" maxlength="500"></textarea></p>
+  <fieldset id="f-nota"><legend>Avaliação geral da plataforma</legend><label class="op"><input type="radio" name="nota" value="5"> Excelente</label><label class="op"><input type="radio" name="nota" value="4"> Boa</label><label class="op"><input type="radio" name="nota" value="3"> Regular</label><label class="op"><input type="radio" name="nota" value="2"> Ruim</label><span class="erro" id="e-nota"></span></fieldset>
+  <button class="btn" type="submit">Enviar avaliação (demonstração)</button>
+ </form>
+ <div id="resumoErro" class="erro" role="alert" tabindex="-1"></div>
+ <div id="confirma" class="ok" role="status" tabindex="-1" hidden><strong>Obrigado!</strong> Sua avaliação foi preenchida corretamente. Como este site é uma demonstração acadêmica, nada foi enviado ou armazenado. <a href="#inicio">Voltar ao início</a></div>
+</section>
+
+</div>
+</main>
+
+<footer><div class="wrap">
+ <p><strong>Conecta 60+</strong>: projeto educativo de extensão universitária. Tecnologia mais simples, autonomia para todos.</p>
+ <ul><li><a href="#inicio">Início</a></li><li><a href="#aprenda">Aprenda</a></li><li><a href="#seguranca">Segurança Digital</a></li><li><a href="#servicos">Serviços Digitais</a></li><li><a href="#sobre">Sobre</a></li><li><a href="#feedback">Fale Conosco</a></li></ul>
+ <p>Os conteúdos são educativos e não substituem orientação de bancos ou órgãos oficiais.</p>
+</div></footer>
+
+<script>
+/* ===== Dados dos tutoriais ===== */
+const TUTORIAIS=[
+{c:"Conhecendo o celular",t:"Como aumentar o tamanho das letras",d:"Deixe os textos do celular maiores e mais fáceis de ler.",n:"Fácil",m:3,p:["Abra o aplicativo “Configurações” (ícone de engrenagem).","Procure por “Tela” ou “Acessibilidade” e toque nessa opção.","Toque em “Tamanho da fonte” (em alguns aparelhos, “Tamanho do texto”).","Arraste o botão deslizante para a direita para aumentar.","Veja o exemplo na tela. Quando estiver confortável, volte para a tela inicial."]},
+{c:"Conhecendo o celular",t:"Como conectar o celular ao Wi-Fi",d:"Use a internet da sua casa sem gastar a internet do plano.",n:"Fácil",m:3,p:["Abra “Configurações”.","Toque em “Wi-Fi” ou “Conexões”, e depois em “Wi-Fi”.","Se estiver desligado, toque no botão para ligar.","Na lista, toque no nome da sua rede (costuma estar no roteador, aquele aparelho com luzes).","Digite a senha do Wi-Fi e toque em “Conectar”. Pronto: aparece o símbolo de Wi-Fi no topo da tela."]},
+{c:"Conhecendo o celular",t:"Como ajustar o volume",d:"Aumente ou diminua o som de chamadas e vídeos.",n:"Fácil",m:2,p:["Olhe para a lateral do celular: há duas teclas pequenas.","Aperte a tecla de cima para aumentar o volume e a de baixo para diminuir.","Uma barra aparece na tela mostrando o nível.","Para o toque de chamada, use o mesmo botão com a tela inicial aberta."]},
+{c:"Conhecendo o celular",t:"Como usar a câmera",d:"Tire uma foto de uma pessoa, uma planta ou um documento.",n:"Fácil",m:3,p:["Toque no ícone “Câmera” na tela inicial.","Aponte o celular para o que quer fotografar.","Para dar zoom, afaste dois dedos na tela.","Toque no botão redondo (branco) para tirar a foto.","Para ver a foto, toque no pequeno quadrado no canto, que abre a galeria."]},
+{c:"Conhecendo o celular",t:"Como salvar um contato",d:"Guarde o nome e o número de alguém para ligar facilmente.",n:"Fácil",m:3,p:["Abra o aplicativo “Telefone” ou “Contatos”.","Toque no símbolo de “+” (adicionar contato).","Escreva o nome e depois o número, com o DDD.","Toque em “Salvar”.","Para testar, procure o nome na lista de contatos."]},
+{c:"Comunicação",t:"Como enviar mensagens pelo WhatsApp",d:"Converse por escrito com familiares e amigos.",n:"Fácil",m:4,p:["Abra o aplicativo WhatsApp (ícone verde com um telefone).","Toque no balão de conversa para começar uma nova conversa.","Escolha o nome da pessoa na lista.","Toque na caixa de texto, escreva a mensagem e toque na setinha de enviar.","Um ou dois tracinhos mostram que a mensagem foi enviada e entregue."]},
+{c:"Comunicação",t:"Como enviar fotos",d:"Mostre uma foto para quem você gosta.",n:"Médio",m:4,p:["Abra a conversa com a pessoa.","Toque no clipe de papel ou no “+” ao lado da caixa de texto.","Toque em “Galeria” e escolha a foto.","Se quiser, escreva um comentário.","Toque na setinha de enviar."]},
+{c:"Comunicação",t:"Como fazer chamadas de vídeo",d:"Veja o rosto de quem está longe.",n:"Médio",m:4,p:["Abra a conversa com a pessoa no WhatsApp.","Toque no ícone de câmera de vídeo, no alto da tela.","Aguarde a pessoa atender. Mantenha o celular firme, na altura do rosto.","Para encerrar, toque no botão vermelho.","Dica: fique em um local com boa luz e Wi-Fi."]},
+{c:"Comunicação",t:"Como compartilhar mensagens",d:"Encaminhe uma mensagem recebida para outra pessoa.",n:"Médio",m:3,p:["Pressione e segure a mensagem até ela ficar marcada.","Toque na seta de “Encaminhar”.","Escolha a pessoa para quem quer enviar.","Toque na setinha de enviar.","Antes de encaminhar, confira se a informação é verdadeira. Notícias falsas se espalham assim."]},
+{c:"Aplicativos",t:"Como instalar aplicativos",d:"Baixe um aplicativo seguro na loja oficial.",n:"Médio",m:4,p:["Abra a loja do aparelho: “Play Store” (Android) ou “App Store” (iPhone).","Toque em “Pesquisar” e escreva o nome do aplicativo.","Confira o nome do criador do aplicativo e se é o oficial.","Toque em “Instalar” ou “Obter”.","Quando terminar, o ícone aparece na tela. Toque nele para abrir."]},
+{c:"Aplicativos",t:"Como atualizar aplicativos",d:"Mantenha os aplicativos em dia e mais seguros.",n:"Médio",m:3,p:["Abra a loja de aplicativos do aparelho.","Toque na sua foto ou no ícone de perfil.","Procure “Gerenciar aplicativos” ou “Atualizações”.","Toque em “Atualizar tudo” (de preferência conectado ao Wi-Fi)."]},
+{c:"Aplicativos",t:"Como identificar aplicativos oficiais",d:"Evite aplicativos falsos que imitam bancos e serviços.",n:"Médio",m:4,p:["Procure o aplicativo apenas na loja oficial do celular.","Confira se o nome do criador é o da empresa ou do órgão público.","Veja a quantidade de downloads e leia algumas avaliações.","Desconfie de erros de escrita e de aplicativos que pedem muitas permissões.","Prefira o endereço oficial que o próprio banco ou órgão informa no site ou no cartão."]}
+];
+const SERVICOS=[
+{c:"Serviços",t:"Como realizar uma chamada de vídeo",d:"Resumo rápido para falar com a família.",n:"Médio",m:3,p:["Abra o WhatsApp e escolha a conversa.","Toque no ícone de câmera de vídeo.","Aguarde a pessoa atender e encerre no botão vermelho."]},
+{c:"Serviços",t:"Como acessar serviços públicos pela internet",d:"Encontre informações oficiais com segurança.",n:"Médio",m:4,p:["Abra o navegador (Chrome, Safari ou similar).","Pesquise o nome do serviço, por exemplo “Meu INSS” ou “gov.br”.","Procure endereços que terminem em “.gov.br”. Eles são de órgãos públicos.","Leia as informações. Entre com seus dados apenas no site ou aplicativo oficial, nunca por link recebido em mensagem.","Em caso de dúvida, peça ajuda a alguém de confiança ou procure um atendimento presencial."]},
+{c:"Serviços",t:"Como consultar informações e fazer pesquisas na internet",d:"Descubra horário de funcionamento, notícias, receitas e mais.",n:"Fácil",m:3,p:["Abra o navegador.","Toque na barra de endereço e escreva sua dúvida, como se estivesse perguntando a alguém.","Toque na lupa ou em “Ir”.","Prefira resultados de sites conhecidos. Os primeiros marcados como “Anúncio” podem ser propaganda.","Compare duas fontes antes de acreditar em algo importante."]},
+{c:"Serviços",t:"Como usar aplicativos de transporte",d:"Peça um carro pelo celular, em linhas gerais.",n:"Médio",m:4,p:["Instale o aplicativo apenas pela loja oficial.","Informe o destino e confira o valor antes de confirmar.","Antes de entrar, confira o nome do motorista, o carro e a placa.","Compartilhe a viagem com um familiar, se o aplicativo permitir.","Pague pelo próprio aplicativo. Não passe códigos para ninguém."]}
+];
+const EXEMPLOS=[
+{t:"Falsa mensagem de banco",m:"“URGENTE: sua conta será BLOQUEADA hoje! Clique em bit.ly/regulariza-ja e confirme seus dados.”",s:["Cria pressa e medo (“urgente”, “bloqueada”).","Traz um link encurtado desconhecido.","Pede que você confirme dados. Bancos não pedem isso por mensagem."]},
+{t:"Golpe do “novo número” de familiar",m:"“Oi, mãe, mudei de número e perdi o celular. Pode me fazer um Pix urgente? Depois explico.”",s:["Usa foto e tom de alguém querido.","Pede dinheiro com urgência e promete explicar depois.","O que fazer: ligue para o número antigo ou para outro familiar antes de pagar."]},
+{t:"Falsa promoção",m:"“Parabéns! Você ganhou um kit de panelas. Pague só R$ 19,90 de frete para receber.”",s:["Você não participou de nenhum sorteio.","O “frete” é a isca para pegar seu cartão ou dinheiro.","Prêmio de verdade não exige pagamento antecipado."]},
+{t:"Falso atendente e pedido de código",m:"“Aqui é do suporte. Para cancelar a compra no seu nome, informe o código que chegou por SMS.”",s:["Você não pediu nenhum atendimento.","O código de SMS é uma chave: quem tem o código entra na sua conta.","Nenhuma empresa séria pede esse código. Desligue e ligue para o número oficial."]}
+];
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>s.replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+
+/* ===== Renderização ===== */
+function tutorialHTML(x){return `<details><summary>${esc(x.t)}</summary><p>${esc(x.d)}</p><p><span class="tag">Nível: ${x.n}</span><span class="tag">Leitura: cerca de ${x.m} min</span></p><ol>${x.p.map(p=>`<li>${esc(p)}</li>`).join("")}</ol></details>`}
+let filtro="Todos";
+function renderAprenda(){
+ const cats=["Todos",...new Set(TUTORIAIS.map(x=>x.c))];
+ $("#filtros").innerHTML=cats.map(c=>`<button class="btn ${c===filtro?"":"sec"}" data-f="${c}" aria-pressed="${c===filtro}">${c}</button> `).join("");
+ const lista=TUTORIAIS.filter(x=>filtro==="Todos"||x.c===filtro);
+ const grupos=[...new Set(lista.map(x=>x.c))];
+ $("#listaAprenda").innerHTML=grupos.map(g=>`<h2>${g}</h2>`+lista.filter(x=>x.c===g).map(tutorialHTML).join("")).join("");
+}
+$("#filtros").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;filtro=b.dataset.f;renderAprenda();$(`[data-f="${filtro}"]`).focus()});
+$("#listaServicos").innerHTML=SERVICOS.map(tutorialHTML).join("");
+$("#exemplos").innerHTML=EXEMPLOS.map(x=>`<details><summary>${esc(x.t)}</summary><div class="golpe"><p class="alerta">⚠ Mensagem suspeita (fictícia)</p><p class="msg">${esc(x.m)}</p><p><strong>Sinais de alerta:</strong></p><ul>${x.s.map(s=>`<li>${esc(s)}</li>`).join("")}</ul></div></details>`).join("");
+$("#btnGolpe").onclick=function(){const p=$("#passosGolpe"),ab=p.hidden;p.hidden=!ab;this.setAttribute("aria-expanded",ab);if(ab)p.scrollIntoView({block:"nearest"})};
+
+/* ===== Navegação por hash (uma "página" por vez) ===== */
+const VIEWS=["inicio","aprenda","seguranca","servicos","sobre","feedback"];
+function rota(primeira){
+ let v=location.hash.slice(1);if(!VIEWS.includes(v))v="inicio";
+ $$("section.v").forEach(s=>s.classList.toggle("ativa",s.id==="v-"+v));
+ $$("#menu a").forEach(a=>a.dataset.v===v?a.setAttribute("aria-current","page"):a.removeAttribute("aria-current"));
+ document.title=$("#v-"+v+" h1").textContent+" | Conecta 60+";
+ if(!primeira){window.scrollTo(0,0);$("#conteudo").focus({preventScroll:true})}
+}
+addEventListener("hashchange",()=>rota(false));
+$$("a.card[data-cat]").forEach(a=>a.addEventListener("click",()=>{filtro=a.dataset.cat;renderAprenda()}));
+
+/* ===== Acessibilidade (salva no localStorage) ===== */
+const cfg={tam:0,contr:false,anim:false};
+function lerCfg(){try{Object.assign(cfg,JSON.parse(localStorage.getItem("c60cfg")||"{}"))}catch(e){}}
+function salvaCfg(){try{localStorage.setItem("c60cfg",JSON.stringify(cfg))}catch(e){}}
+function aplica(msg){
+ const r=document.documentElement;
+ r.style.fontSize=(112.5+cfg.tam*12.5)+"%";
+ r.classList.toggle("contraste",cfg.contr);r.classList.toggle("sem-anim",cfg.anim);
+ $("#aContr").textContent="Contraste elevado: "+(cfg.contr?"ligado":"desligado");$("#aContr").setAttribute("aria-pressed",cfg.contr);
+ $("#aAnim").textContent="Reduzir animações: "+(cfg.anim?"ligado":"desligado");$("#aAnim").setAttribute("aria-pressed",cfg.anim);
+ $("#aStatus").textContent=msg||"";salvaCfg();
+}
+$("#aMais").onclick=()=>{cfg.tam=Math.min(cfg.tam+1,4);aplica(cfg.tam===4?"Tamanho máximo":"Letras maiores")};
+$("#aMenos").onclick=()=>{cfg.tam=Math.max(cfg.tam-1,-1);aplica(cfg.tam===-1?"Tamanho mínimo":"Letras menores")};
+$("#aContr").onclick=()=>{cfg.contr=!cfg.contr;aplica("Contraste "+(cfg.contr?"ligado":"desligado"))};
+$("#aAnim").onclick=()=>{cfg.anim=!cfg.anim;aplica("Animações "+(cfg.anim?"reduzidas":"normais"))};
+$("#aReset").onclick=()=>{cfg.tam=0;cfg.contr=false;cfg.anim=false;aplica("Configurações originais restauradas")};
+$("#btnAcess").onclick=function(){const p=$("#painel"),ab=p.hidden;p.hidden=!ab;this.setAttribute("aria-expanded",ab)};
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#painel").hidden){$("#painel").hidden=true;$("#btnAcess").setAttribute("aria-expanded","false");$("#btnAcess").focus()}});
+
+/* ===== Formulário (validação demonstrativa; nada é enviado) ===== */
+$("#form").addEventListener("submit",e=>{
+ e.preventDefault();
+ const f=e.target,erros=[];
+ const regra=(ok,id,msg)=>{$("#"+id).textContent=ok?"":msg;if(!ok)erros.push(msg)};
+ regra(!!$("#faixa").value,"e-faixa","Escolha a sua faixa etária na lista.");
+ regra(!!f.achou.value,"e-achou","Marque uma opção: Sim, Em parte ou Não.");
+ regra(!!f.facil.value,"e-facil","Marque uma opção sobre o conteúdo ser fácil de entender.");
+ regra(!!$("#interesse").value,"e-interesse","Escolha qual conteúdo achou mais interessante.");
+ regra(!!f.nota.value,"e-nota","Escolha uma nota para a avaliação geral.");
+ const re=$("#resumoErro");
+ if(erros.length){re.textContent="Faltam "+erros.length+" resposta(s). Veja as mensagens em vermelho.";re.focus();$("#confirma").hidden=true;return}
+ re.textContent="";f.reset();$("#confirma").hidden=false;$("#confirma").focus();
+});
+
+/* ===== Início ===== */
+lerCfg();aplica("");renderAprenda();rota(true);
+</script>
+</body>
+</html>
